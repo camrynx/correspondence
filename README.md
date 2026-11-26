@@ -51,6 +51,8 @@ Each folder in `Information/` holds:
 - `windows.list`: extraction windows of up to 90 s (`preprocessing/make_windows.py`)
 - `wordsUTD.list`: ZRTools terms, Buckeye and Xitsonga only (used for comparing to older paper results) (`preprocessing/save_utd_words_*.py`)
 - `UTDWordsDUSTED.txt`: DUSTED terms, from the DUSTED pipeline
+- `homophones.map`: ZeroSpeech 2017 homophone merges, French only (see
+  [French homophones](#french-homophones))
 - `abx_items/<split>.item`: triphone ABX items (`evaluation/build_abx_item_file.py`, from
   the `.phn` phone alignments)
 
@@ -111,6 +113,19 @@ Windows are built greedily from `utterances.list`. A window starts at the first 
 For example, with `W = 15 s`, utterances `[2, 5]`, `[7, 10]`, `[20, 30]`, `[32, 35]` give the windows `[2, 10]` and `[20, 35]`.
 
 We use `W = 90 s`. We chose this as it is the longest window we tested that can process on an 8 GB GPU: on our machine, WavLM Large peaks at 6.6 GiB at 90 s and runs out of memory at 240 s.
+
+### French homophones
+
+French has many words that sound the same but are spelled differently (e.g. *vert*, *verre*, *vers*). If each spelling is its own label, two tokens that sound the same count as a "different" pair in same-different AP, and they never become gold training pairs. To avoid this, we merge them using the ZeroSpeech 2017 French homophone map (`data/Information/ZS17French/homophones.map`, one `<original> <canonical>` pair per line).
+
+Word-level feature keys start with the word label (e.g. `suite_F01R_000_000055-000083`). So instead of re-extracting features, `preprocessing/relabel_homophones_french.py` rewrites the label part of each key to its canonical spelling, and leaves the frames as they are:
+
+```bash
+python preprocessing/relabel_homophones_french.py           # dry run: reports what would change
+python preprocessing/relabel_homophones_french.py --apply   # rewrites the .npz archives in place
+```
+
+The script only changes the word-level (`*.samediff*`) sets under `data/Features/ZS17French*/`. The ABX archives are keyed by utterance, not by word label, so the script doesn't touch them. Merging labels creates new same-word pairs, so run `training/align.py` again after relabelling.
 
 ## Citation
 
