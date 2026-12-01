@@ -1,7 +1,7 @@
-<!-- TODO: authors, venue, and links to the paper and released checkpoints -->
+
 # Correspondence on SSL Features
 
-Code for the paper **Lightweight Adaptation of Self-Supervised Features using Discovered Spoken-Term Pairs**.
+Code for the paper **[Lightweight Adaptation of Self-Supervised Features using Discovered Spoken-Term Pairs](https://arxiv.org/abs/2611.35657)**.
 
 We train correspondence autoencoders (cAEs) on MFCC, WavLM Large and HuBERT Large
 features. The frame pairs come from four sources: gold word pairs from forced alignments
@@ -129,7 +129,17 @@ The script only changes the word-level (`*.samediff*`) sets under `data/Features
 
 ## Citation
 
-To do
+```bibtex
+@misc{abrahamson2026lightweightadaptationselfsupervisedfeatures,
+  title={Lightweight Adaptation of Self-Supervised Features using Discovered Spoken-Term Pairs},
+  author={Camryn Abrahamson and Nicol Visser and Herman Kamper},
+  year={2026},
+  eprint={2611.35657},
+  archivePrefix={arXiv},
+  primaryClass={eess.AS},
+  url={https://arxiv.org/abs/2611.35657},
+}
+```
 
 ## Acknowledgements
 
